@@ -1,0 +1,14 @@
+{
+  "name": "@acindyan/anpay-js",
+  "version": "0.1.0",
+  "description": "anpay in the browser: send customers to the hosted checkout, read the result, wait for the final status. Publishable keys only.",
+  "main": "src/anpay.js",
+  "types": "src/anpay.d.ts",
+  "files": ["src"],
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/anpay.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
