@@ -1,6 +1,6 @@
 export interface Status { id: string; status: 'open' | 'routing' | 'awaiting_gateway' | 'paid' | 'failed' | 'cancelled' | 'expired' | 'rejected' | 'refunded' | 'partially_refunded'; reason: string | null }
 export interface ReturnInfo { sessionId: string; status: string | null; reason: string | null; signed: boolean }
-export interface Gateways { mode: 'single' | 'failover' | 'customer_choice'; gateways: { gateway: string; label: string }[]; offline: boolean; reason: string | null; amount: string }
+export interface Gateways { mode: 'single' | 'failover' | 'balance' | 'customer_choice'; gateways: { gateway: string; label: string }[]; offline: boolean; reason: string | null; amount: string }
 export interface WaitOptions { interval?: number; timeout?: number; onUpdate?: (s: Status) => void; until?: () => boolean; signal?: AbortSignal }
 export interface AnpayError extends Error { status: number; code: string }
 
