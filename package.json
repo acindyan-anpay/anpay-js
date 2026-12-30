@@ -4,11 +4,25 @@
   "description": "anpay in the browser: send customers to the hosted checkout, read the result, wait for the final status. Publishable keys only.",
   "main": "src/anpay.js",
   "types": "src/anpay.d.ts",
-  "files": ["src"],
-  "license": "UNLICENSED",
-  "private": true,
+  "files": [
+    "src"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/acindyan/anpay-js.git"
+  },
+  "homepage": "https://github.com/acindyan/anpay-js#readme",
+  "bugs": {
+    "url": "https://github.com/acindyan/anpay-js/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "test": "node --test test/anpay.test.js"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }
