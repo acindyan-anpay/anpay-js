@@ -10,11 +10,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/acindyan-anpay/browser.git"
+    "url": "git+https://github.com/acindyan-anpay/anpay-js.git"
   },
-  "homepage": "https://github.com/acindyan-anpay/browser#readme",
+  "homepage": "https://github.com/acindyan-anpay/anpay-js#readme",
   "bugs": {
-    "url": "https://github.com/acindyan-anpay/browser/issues"
+    "url": "https://github.com/acindyan-anpay/anpay-js/issues"
   },
   "publishConfig": {
     "access": "public"

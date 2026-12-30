@@ -11,4 +11,4 @@ First public release.
 - Wait for the final payment status.
 - Publishable keys only.
 
-[0.1.0]: https://github.com/acindyan-anpay/browser/releases/tag/v0.1.0
+[0.1.0]: https://github.com/acindyan-anpay/anpay-js/releases/tag/v0.1.0
