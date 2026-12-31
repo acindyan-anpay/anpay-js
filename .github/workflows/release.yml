@@ -1,0 +1,48 @@
+name: Release
+
+# Push a tag like v0.1.1 to test and publish to npm.
+# Uses npm trusted publishing: no token is stored anywhere. npm only accepts that for a package that
+# already exists, so the very first version is published by hand; its tag then finds nothing left to do.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node: ["18", "24"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm test
+
+  publish:
+    needs: test
+    runs-on: ubuntu-24.04
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Tag must match the version in package.json
+        run: |
+          v=$(node -p "require('./package.json').version")
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME does not match version $v"; exit 1; }
+      - name: Publish
+        run: |
+          p=$(node -p "const p=require('./package.json');p.name+'@'+p.version")
+          if [ -n "$(npm view "$p" version 2>/dev/null)" ]; then echo "$p is already on npm"; else npm publish; fi

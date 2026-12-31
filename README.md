@@ -2,7 +2,19 @@
 
 anpay in the browser. It sends the customer to the hosted checkout, reads the result when they come back, and can wait for the final status. It is one plain JavaScript file with no build step and no dependencies.
 
-**Use publishable keys only (`pk_…`).** The script refuses a secret key (`sk_…`). Your **server** creates the checkout with the PHP or Laravel SDK and gives the page its `id` and `url`. The proof of payment is always on your server, through the webhook or a server-side `retrieve`, never in the browser.
+**Use publishable keys only (`pk_…`).** The script refuses a secret key (`sk_…`). Your **server** creates the checkout with an anpay server SDK (PHP, Laravel, Node, Python or .NET) and gives the page its `id` and `url`. The proof of payment is always on your server, through the webhook or a server-side `retrieve`, never in the browser.
+
+With a bundler or Node:
+
+```bash
+npm install @acindyan/anpay-js
+```
+
+```js
+import Anpay from '@acindyan/anpay-js';   // or: const Anpay = require('@acindyan/anpay-js')
+```
+
+Without one, copy `src/anpay.js` from the package to your own site:
 
 ```html
 <script src="/js/anpay.js"></script>
@@ -11,7 +23,7 @@ anpay in the browser. It sends the customer to the hosted checkout, reads the re
 </script>
 ```
 
-Or `npm i @acindyan/anpay-js`, then `const Anpay = require('@acindyan/anpay-js')` (types included).
+TypeScript types are included.
 
 ## Redirect
 
@@ -40,7 +52,7 @@ const info = Anpay.parseReturn();          // {sessionId, status, reason, signed
 const final = await anpay.waitForResult(info.sessionId, { onUpdate: s => show(s.status) });
 ```
 
-`parseReturn()` is only a hint for the screen. Your server confirms with `$anpay->confirmReturn($_GET, …)` or the webhook.
+`parseReturn()` is only a hint for the screen. Your server confirms with its SDK's `confirmReturn()` or the webhook.
 
 ## Gateway list widget
 

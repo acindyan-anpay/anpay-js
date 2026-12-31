@@ -90,3 +90,7 @@ test('gateway list is rendered as text only', async () => {
     assert.equal(ul.children[0].textContent, '<b>PayHere</b>');
     assert.equal(ul.children[1].className, 'anpay-gateway anpay-gateway-offline');
 });
+
+test('the version matches package.json', () => {
+    assert.equal(Anpay.VERSION, require('../package.json').version);
+});
